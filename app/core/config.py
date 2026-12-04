@@ -46,5 +46,9 @@ class Settings(BaseSettings):
     # Redis Pub/Sub
     PROGRESS_CHANNEL: str = "task:progress"
 
+    # Run jobs in a thread inside the API and push progress straight to the
+    # WebSockets, with no Celery worker or Redis. Used for the free hosted demo.
+    INLINE_TASKS: bool = False
+
 
 settings = Settings()

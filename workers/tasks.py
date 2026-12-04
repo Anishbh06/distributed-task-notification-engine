@@ -48,10 +48,14 @@ def update_task_progress(task_id: str, progress: int, status: str, result: dict 
 
 
 def publish_progress(task_id: str, progress: int, status: str) -> None:
-    """Publish progress to Redis Pub/Sub."""
+    """Publish progress to Redis Pub/Sub (or straight to the WebSockets in inline mode)."""
+    data = {"task_id": task_id, "progress": progress, "status": status}
+    if settings.INLINE_TASKS:
+        from app.core.redis_pubsub import manager
+        manager.publish_threadsafe(data)
+        return
     r = redis.from_url(settings.REDIS_URL)
-    msg = json.dumps({"task_id": task_id, "progress": progress, "status": status})
-    r.publish(settings.PROGRESS_CHANNEL, msg)
+    r.publish(settings.PROGRESS_CHANNEL, json.dumps(data))
 
 
 @celery_app.task(bind=True, name="workers.tasks.simulate_heavy_task")

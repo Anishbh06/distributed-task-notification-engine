@@ -63,8 +63,18 @@ class ConnectionManager:
             except Exception:
                 continue
 
+    def publish_threadsafe(self, message: dict) -> None:
+        """Inline mode: called from a worker thread, forwards to the WebSockets."""
+        loop = getattr(self, "_loop", None)
+        task_id = message.get("task_id")
+        if loop and task_id:
+            asyncio.run_coroutine_threadsafe(self._broadcast_to_task(task_id, message), loop)
+
     async def start_subscriber(self) -> None:
         """Start background task for Redis subscription."""
+        self._loop = asyncio.get_running_loop()
+        if settings.INLINE_TASKS:
+            return
         self._pubsub_task = asyncio.create_task(self._run_subscriber())
 
     async def stop_subscriber(self) -> None:
