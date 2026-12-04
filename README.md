@@ -6,7 +6,7 @@ An API for submitting heavy background tasks with real-time WebSocket progress u
 
 Demo video: https://www.loom.com/share/58f4c1919a654f1c941e7e94dcc2ded9
 
-The free-tier Render deployment has expired, so run it locally (below).
+Live API: [Swagger UI](https://live-demos-1usa.onrender.com/tasks/docs). Register, create a task, then watch progress on the WebSocket. The free host sleeps when idle, so the first request can take up to a minute. The hosted copy runs tasks inside the API process (no Celery worker or Redis, `INLINE_TASKS=true`) because free hosting has no workers. The full Celery + Redis setup is the Docker Compose one below.
 
 ## Architecture
 
