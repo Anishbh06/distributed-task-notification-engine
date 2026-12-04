@@ -1,8 +1,10 @@
 # Distributed Task & Notification Engine
 
-A production-grade API for submitting heavy background tasks with real-time WebSocket progress updates. Built for high-concurrency workloads with modular architecture.
+An API for submitting heavy background tasks with real-time WebSocket progress updates. Built for high-concurrency workloads with modular architecture.
 
-🎥 **Demo:** [Watch on Loom](https://www.loom.com/share/58f4c1919a654f1c941e7e94dcc2ded9) &nbsp;|&nbsp; 🚀 **Live API:** [Swagger UI](https://task-engine-api.onrender.com/docs)
+Demo video: https://www.loom.com/share/58f4c1919a654f1c941e7e94dcc2ded9
+
+The free-tier Render deployment has expired, so run it locally (below).
 
 ## Architecture
 
@@ -139,9 +141,7 @@ Tests mock the Celery broker and Redis Pub/Sub; integration tests verify databas
 
 ## Deployment (Render)
 
-The project includes a fully automated `render.yaml` Blueprint.
-
-**Live Demo (Swagger UI):** [https://task-engine-api.onrender.com/docs](https://task-engine-api.onrender.com/docs)
+`render.yaml` is a Render Blueprint that provisions Postgres, Redis, the API and the worker.
 
 1. Go to the [Render Dashboard](https://dashboard.render.com/)
 2. Click **New +** and select **Blueprint**
