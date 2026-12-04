@@ -1,5 +1,7 @@
 # Distributed Task & Notification Engine
 
+[![tests](https://github.com/Anishbh06/distributed-task-notification-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/Anishbh06/distributed-task-notification-engine/actions/workflows/ci.yml)
+
 An API for submitting heavy background tasks with real-time WebSocket progress updates. Built for high-concurrency workloads with modular architecture.
 
 Demo video: https://www.loom.com/share/58f4c1919a654f1c941e7e94dcc2ded9
